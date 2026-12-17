@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T. Venkatesh | Professional Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #26364a;
+        }
+
+        :root {
+            --blue: #1769d2;
+            --dark-blue: #0b3672;
+            --light-blue: #eaf3ff;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--blue) !important;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #26364a !important;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        .nav-link:hover {
+            color: var(--blue) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #ffffff, #edf5ff);
+            padding: 100px 0 70px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: 800;
+            color: var(--dark-blue);
+        }
+
+        .hero h2 {
+            color: var(--blue);
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #53657b;
+        }
+
+        .profile-circle {
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1769d2, #73b5ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            color: white;
+            font-size: 90px;
+            font-weight: bold;
+            box-shadow: 0 15px 40px rgba(23,105,210,0.25);
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--blue);
+            transition: 0.3s;
+        }
+
+        .btn-blue:hover {
+            background: white;
+            color: var(--blue);
+        }
+
+        .btn-outline-blue {
+            color: var(--blue);
+            border: 2px solid var(--blue);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .btn-outline-blue:hover {
+            background: var(--blue);
+            color: white;
+        }
+
+        /* Common Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark-blue);
+            font-weight: 800;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .section-line {
+            width: 65px;
+            height: 4px;
+            background: var(--blue);
+            margin: 0 auto 45px;
+            border-radius: 10px;
+        }
+
+        /* About */
+        .about-box {
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .about-box strong {
+            color: var(--blue);
+        }
+
+        /* Skills */
+        #skills {
+            background: #f4f8ff;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(23,105,210,0.15);
+        }
+
+        .skill-card i {
+            font-size: 38px;
+            color: var(--blue);
+            margin-bottom: 12px;
+        }
+
+        .skill-card h5 {
+            color: var(--dark-blue);
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        /* Education */
+        .education-card {
+            border-left: 5px solid var(--blue);
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .education-card h5 {
+            color: var(--dark-blue);
+            font-weight: 700;
+        }
+
+        .percentage {
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Contact */
+        #contact {
+            background: #f4f8ff;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            height: 100%;
+        }
+
+        .contact-card i {
+            font-size: 35px;
+            color: var(--blue);
+            margin-bottom: 15px;
+        }
+
+        .contact-card h5 {
+            color: var(--dark-blue);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .social-icons a {
+            color: var(--blue);
+            font-size: 25px;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .profile-circle {
+                width: 210px;
+                height: 210px;
+                font-size: 70px;
+                margin-top: 35px;
+            }
+
+            .btn-outline-blue {
+                margin: 12px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#home">T. VENKATESH</a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+                <h4 class="text-primary">WELCOME TO MY PORTFOLIO</h4>
+
+                <h1>Hi, I'm <span style="color:#1769d2;">T. Venkatesh</span></h1>
+
+                <h2>Web Developer & Computer Science Student</h2>
+
+                <p>
+                    I am a passionate Computer Science student interested in
+                    web development and programming. I enjoy creating
+                    responsive websites and learning new technologies.
+                </p>
+
+                <a href="#about" class="btn-blue">About Me</a>
+                <a href="#contact" class="btn-outline-blue">Contact Me</a>
+
+                <div class="social-icons mt-4">
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="profile-circle">TV</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="section-line"></div>
+
+        <div class="about-box">
+            <p>
+                Hello! My name is <strong>T. Venkatesh</strong>.
+                I am currently pursuing my first year B.Sc Computer Science.
+                I have an interest in programming, web development and
+                technology.
+            </p>
+
+            <p>
+                I have knowledge of HTML, CSS, JavaScript, Python,
+                Express.js, MongoDB, React Bootstrap and other web
+                development technologies.
+            </p>
+
+            <p>
+                My goal is to become a skilled software developer,
+                improve my technical knowledge and build creative
+                and user-friendly applications.
+            </p>
+
+            <p><strong>Course:</strong> B.Sc Computer Science</p>
+            <p><strong>Current Year:</strong> First Year</p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="section-line"></div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-filetype-html"></i>
+                    <h5>HTML</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-filetype-css"></i>
+                    <h5>CSS</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-filetype-js"></i>
+                    <h5>JavaScript</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-filetype-py"></i>
+                    <h5>Python</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-hdd-stack"></i>
+                    <h5>Express.js</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-database"></i>
+                    <h5>MongoDB</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-file-earmark-spreadsheet"></i>
+                    <h5>Excel</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-bootstrap"></i>
+                    <h5>Bootstrap</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="skill-card">
+                    <i class="bi bi-bootstrap-fill"></i>
+                    <h5>React Bootstrap</h5>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section id="education">
+    <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="section-line"></div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="education-card">
+                    <h5><i class="bi bi-mortarboard-fill text-primary"></i>
+                        B.Sc Computer Science - First Year</h5>
+                    <p>Academic Performance</p>
+                    <span class="percentage">60%</span>
+                </div>
+
+                <div class="education-card">
+                    <h5><i class="bi bi-mortarboard-fill text-primary"></i>
+                        B.Sc Computer Science - Second Year</h5>
+                    <p>Academic Performance</p>
+                    <span class="percentage">63%</span>
+                </div>
+
+                <div class="education-card">
+                    <h5><i class="bi bi-book-fill text-primary"></i>
+                        HSC (Higher Secondary Certificate)</h5>
+                    <p>Marks Obtained: 301</p>
+                    <span class="percentage">50%</span>
+                </div>
+
+                <div class="education-card">
+                    <h5><i class="bi bi-book-fill text-primary"></i>
+                        SSLC (Secondary School Leaving Certificate)</h5>
+                    <p>Marks Obtained: 216</p>
+                    <span class="percentage">43%</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="section-line"></div>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="bi bi-envelope-fill"></i>
+                    <h5>Email</h5>
+                    <p>Add your email address</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="bi bi-telephone-fill"></i>
+                    <h5>Phone</h5>
+                    <p>Add your phone number</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <h5>Location</h5>
+                    <p>Add your city and state</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>
+        © 2026 T. Venkatesh | All Rights Reserved.
+    </p>
+    <p class="mt-2">Designed with HTML, CSS, JavaScript & Bootstrap</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Close mobile navbar after clicking a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const navbar = document.querySelector('.navbar-collapse');
+
+            if (navbar.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(navbar).hide();
+            }
+        });
+    });
+
+    // Welcome message
+    console.log("Welcome to T. Venkatesh's Professional Portfolio!");
+</script>
+
+</body>
+</html>
